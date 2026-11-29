@@ -202,6 +202,9 @@ homeModules."server.example" = {
 - 必须返回 attrset，否则报错；
 - 不同模块导出的 key 必须全局唯一，重复 key 会报错并指出两个来源；
 - exports 不能依赖 host 或 config，所有主机共享同一份结果；
+- exports 函数只有 `lib`、`inputs`、`self` 参数，**没有 `pkgs`**；需要生成写入 store 的文件时
+  用 `builtins.toFile`（可配合 `lib.generators.toYAML { }`），不要用 `pkgs.writeText` /
+  `pkgs.formats.*`，否则会报 `called without required argument 'pkgs'`；
 - 在所有 NixOS 与 Home Manager 模块中通过 `terminus.exports.<key>` 读取；
 - 导出只用于值，不要用它代替模块 import。
 

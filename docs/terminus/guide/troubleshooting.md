@@ -51,6 +51,7 @@ nix build path:.#nixosConfigurations.<host>.config.system.build.toplevel --show-
 | `secretsDir must be a directory` | 外部 input 没有设置 `flake = false`。 | 设 `flake = false`，让它成为目录。 |
 | `duplicate module export '<key>'` | 两个 `exports.nix` 导出同名 key。 | 改 key 名，保证全局唯一。 |
 | `module '...' exports.nix must return an attribute set` | `exports.nix` 返回了非 attrset。 | 返回属性集。 |
+| `function ... called without required argument 'pkgs'` | `exports.nix` 声明了 `pkgs` 参数，但 exports 求值只提供 `lib`/`inputs`/`self`。 | 改成纯 Nix 写法（例如用 `builtins.toFile` 生成文件），不要依赖 `pkgs`。 |
 
 ## 框架 checks
 

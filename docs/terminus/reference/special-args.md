@@ -203,6 +203,8 @@ specialArgs；`profiles/<name>/nixos.nix` 同样可以使用 `terminus.host.requ
 规则：
 
 - exports 是 host-independent 的，不能依赖 host/config；
+- exports 函数只收到 `lib`、`inputs`、`self`，没有 `pkgs`；需要生成文件时用 `builtins.toFile`
+  等纯 Nix 写法，不要用 `pkgs.writeText` / `pkgs.formats.*`；
 - key 全局唯一，重复会报错；
 - 没有 exports 时 `terminus.exports` 是空 attrset；
 - 不要用 `exports.nix` 代替模块 import；它只导出值/函数。
