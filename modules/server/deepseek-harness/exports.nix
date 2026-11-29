@@ -5,7 +5,7 @@
 { lib, ... }:
 
 let
-  mkPatch = { id, name, ... }@row: row;
+  mkPatch = { id, ... }@row: row;
 in
 {
   deepseek-harness = {
