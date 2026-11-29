@@ -24,5 +24,11 @@ in
     mkPatch = mkPatch;
 
     mkOverridePatch = mkPatch;
+
+    # 补丁文件以 JSON 生成（nixpkgs 的 lib.generators.toYAML 就是 toJSON），
+    # 而 JSON 没有 YAML 的 `!!js` 标签。Loader 把 `{ __jsExpr = "..."; }`
+    # 这种对象当成 JS 表达式节点（YAML 的 `!!js` 解析后也是这个形状），
+    # 需要运行期按 JS 求值（例如 `process.env.MY_KEY`）的配置值用它包一层。
+    mkJsExpr = expr: { __jsExpr = expr; };
   };
 }

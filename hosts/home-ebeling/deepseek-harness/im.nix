@@ -17,7 +17,7 @@ in
         name = "dsh-im-adapter-milky";
         config = {
           baseUrl = "http://127.0.0.1:16473";
-          accessToken = "!!js process.env.DSH_MILKY_ACCESS_TOKEN";
+          accessToken = dsh.mkJsExpr "process.env.DSH_MILKY_ACCESS_TOKEN";
           userId = 2276254006;
         };
       })
