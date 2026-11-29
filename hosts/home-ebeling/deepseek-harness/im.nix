@@ -28,6 +28,7 @@ in
         patchList = [
           (dsh.mkPatch {
             id = "im-dispatch";
+            name = "dsh-im-dispatch";
             config = {
               default = {
                 agentPreset = "common-chat";
