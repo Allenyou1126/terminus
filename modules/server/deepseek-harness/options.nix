@@ -96,16 +96,16 @@
       '';
     };
 
-    environmentFile = lib.mkOption {
-      type = lib.types.nullOr lib.types.externalPath;
-      default = null;
-      example = "/run/secrets/deepseek-harness.env";
+    environmentFiles = lib.mkOption {
+      type = lib.types.listOf lib.types.externalPath;
+      default = [ ];
+      example = [ "/run/secrets/deepseek-harness.env" ];
       description = ''
         以 root 之外权限可读的环境变量文件（`KEY=VALUE`），由 systemd 的
         `EnvironmentFile=` 读取，通常来自 agenix / sops-nix。DSH 需要的 API
         key 等敏感值放在这里，不要写进 Nix store。
 
-        agenix 示例：`environmentFile = config.age.secrets.deepseek-harness-secret.path;`
+        agenix 示例：`environmentFiles = [ config.age.secrets.deepseek-harness-secret.path ];`
       '';
     };
 

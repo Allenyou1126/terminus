@@ -189,7 +189,7 @@ in
         StandardError = "journal";
         SyslogIdentifier = "deepseek-harness";
 
-        EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+        EnvironmentFile = cfg.environmentFiles;
       };
     };
 
