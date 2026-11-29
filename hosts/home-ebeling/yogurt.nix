@@ -8,9 +8,11 @@
 {
   age.secrets.yogurt-sign-token = terminus.secrets.secret {
     name = "services/yogurt/sign-token";
+    owner = "yogurt";
   };
   age.secrets.yogurt-access-token = terminus.secrets.secret {
     name = "services/yogurt/access-token";
+    owner = "yogurt";
   };
 
   terminus.yogurt = {
