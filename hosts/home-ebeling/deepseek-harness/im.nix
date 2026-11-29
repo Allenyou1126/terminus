@@ -1,14 +1,16 @@
 { terminus, config, ... }:
-
+let
+  dsh = terminus.exports.deepseek-harness;
+in
 {
   age.secrets.deepseek-harness-im = terminus.secrets.secret {
-    name = "services/deepsee-harness/im-secrets";
+    name = "services/deepseek-harness/im-secrets";
   };
 
-  terminus.deepseekHarness.server.environmentFiles = [ config.age.secrets.deepseek-harness-im ];
+  terminus.deepseekHarness.server.environmentFiles = [ config.age.secrets.deepseek-harness-im.path ];
 
   terminus.deepseekHarness.server.extraPatches = [
-    (terminus.deepseek-harness.mkPatchFile [
+    (dsh.mkPatchFile [
 
     ])
   ];
