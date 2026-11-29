@@ -197,5 +197,12 @@
         };
       };
     };
+
+    extraPatches = lib.mkOption {
+      type = lib.types.listOf lib.types.path;
+      default = [ ];
+      example = [ "path/to/cordis.patch.yml" ];
+      description = "通过命令行参数 --patch 传入的 Cordis Patch 配置文件。";
+    };
   };
 }

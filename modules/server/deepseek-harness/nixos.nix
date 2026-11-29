@@ -54,6 +54,10 @@ let
     "--trusted-host"
     trustedHost
   ]) cfg.trustedHosts
+  ++ lib.concatMap (patch: [
+    "--patch"
+    patch
+  ]) cfg.extraPatches
   ++ cfg.extraArgs;
 
   # 迁移自旧模块：agent 运行时需要的常用工具都在服务的 PATH 里，不依赖主机的
