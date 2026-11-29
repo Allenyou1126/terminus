@@ -16,5 +16,6 @@
     "server.prometheus"
     "server.ssh"
     "server.wireguard-exporter"
+    "server.yogurt"
   ];
 }
