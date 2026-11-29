@@ -31,7 +31,7 @@ in
             config = {
               default = {
                 agentPreset = "common-chat";
-                provider = "deepseek-account";
+                provider = "deepseek-official";
                 model = "deepseek-flash";
                 cwd = "${home}/sandbox";
                 delivery = "steer";
