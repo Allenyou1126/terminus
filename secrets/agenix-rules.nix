@@ -101,6 +101,16 @@ in
   ]
   ++ keys.adminKeys;
 
+  # Yogurt QQ Bot protocol
+  "services/yogurt/sign-token.age".publicKeys = [
+    keys.hostKeys.home-ebeling
+  ]
+  ++ keys.adminKeys;
+  "services/yogurt/access-token.age".publicKeys = [
+    keys.hostKeys.home-ebeling
+  ]
+  ++ keys.adminKeys;
+
   # Nokoribi Agent
   "services/nokoribi.age".publicKeys = [
     keys.hostKeys.hkg-dog-darell

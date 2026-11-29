@@ -3,6 +3,7 @@
   imports = [
     ./deepseek-harness
     ./openviking.nix
+    ./yogurt.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

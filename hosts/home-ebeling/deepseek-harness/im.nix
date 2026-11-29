@@ -13,6 +13,15 @@ in
   terminus.deepseekHarness.server.extraPatches = [
     (dsh.mkPatchFile [
       (dsh.mkOverridePatch {
+        id = "im-milky";
+        name = "dsh-im-adapter-milky";
+        config = {
+          baseUrl = "http://127.0.0.1:16473";
+          accessToken = "!!js process.env.DSH_MILKY_ACCESS_TOKEN";
+          userId = 2276254006;
+        };
+      })
+      (dsh.mkOverridePatch {
         id = "im";
         config = {
           sources = [
