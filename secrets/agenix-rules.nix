@@ -81,6 +81,7 @@ in
   ++ keys.adminKeys;
   "services/openviking.age".publicKeys = [
     keys.hostKeys.hkg-dog-darell
+    keys.hostKeys.home-ebeling
   ]
   ++ keys.adminKeys;
   "services/recado.age".publicKeys = [
