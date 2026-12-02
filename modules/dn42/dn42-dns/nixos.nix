@@ -10,7 +10,6 @@ in
       serverBlocks = [
         # DN42 正向 DNS
         {
-          port = 5333;
           zone = "dn42";
           openFirewall = false;
           plugins = [
@@ -22,11 +21,14 @@ in
               ]
               ++ cfg.remote.dn42
             )
+            [
+              "bind"
+              "127.0.0.1"
+            ]
           ];
         }
         # DN42 反向 DNS
         {
-          port = 5333;
           zone = ".";
           openFirewall = false;
           plugins = [
@@ -36,7 +38,7 @@ in
               "dn42-reverse"
               ''
                 {
-                  expr name() matches '^(2[0-3]\\.172\\.in-addr\\.arpa\\.|d\\.f\\.ip6\\.arpa\\.)$'
+                  expr name() matches '^(.*\\.)?(2[0-3]\\.172\\.in-addr\\.arpa\\.|d\\.f\\.ip6\\.arpa\\.)$'
                 }
               ''
             ])
@@ -47,11 +49,14 @@ in
               ]
               ++ cfg.remote.dn42
             )
+            [
+              "bind"
+              "127.0.0.1"
+            ]
           ];
         }
         # 公网 DNS
         {
-          port = 5333;
           zone = ".";
           openFirewall = false;
           plugins = [
@@ -63,11 +68,15 @@ in
               ]
               ++ cfg.remote.clearnet
             )
+            [
+              "bind"
+              "127.0.0.1"
+            ]
           ];
         }
       ];
     };
 
-    networking.nameservers = [ "127.0.0.1:5333" ];
+    networking.nameservers = [ "127.0.0.1" ];
   };
 }
