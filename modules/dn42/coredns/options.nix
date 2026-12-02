@@ -16,6 +16,11 @@ let
           default = 53;
           description = "该 server block 监听的端口。";
         };
+        openFirewall = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "是否将该 server block 监听的端口在防火墙开放。";
+        };
         zone = lib.mkOption {
           type = lib.types.str;
           example = "allenyou.dn42";

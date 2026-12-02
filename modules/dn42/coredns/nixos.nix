@@ -49,7 +49,9 @@ let
 
   corefile = lib.concatStringsSep "\n\n" (map renderServerBlock cfg.serverBlocks);
 
-  openedPorts = lib.unique (map (server: server.port) cfg.serverBlocks);
+  openedPorts = lib.unique (
+    map (server: server.port) (builtins.filter (server: server.openFirewall) cfg.serverBlocks)
+  );
 
   zoneFileNames = map (zone: zone.fileName) cfg.zoneFiles;
 in
