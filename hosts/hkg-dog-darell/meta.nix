@@ -5,6 +5,7 @@
   profiles = [
     "server"
     "cn"
+    "dn42"
   ];
 
   deployment = {

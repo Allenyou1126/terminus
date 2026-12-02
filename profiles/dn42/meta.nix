@@ -5,5 +5,6 @@
     "dn42.bird-lg-proxy"
     "dn42.coredns"
     "dn42.wireguard"
+    "dn42.dn42-dns"
   ];
 }
