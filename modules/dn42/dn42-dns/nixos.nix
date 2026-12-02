@@ -31,15 +31,19 @@ in
           openFirewall = false;
           plugins = [
             "log"
+            ([
+              "view"
+              "dn42-reverse"
+              ''
+                {
+                  expr name() matches '^(2[0-3]\.172\.in-addr\.arpa\.|d\.f\.ip6\.arpa\.)$'
+                }
+              ''
+            ])
             (
               [
-                "view"
-                "dn42-reverse"
-                ''
-                  {
-                    expr name() matches '^(2[0-3]\.172\.in-addr\.arpa\.|d\.f\.ip6\.arpa\.)$'
-                  }
-                ''
+                "forward"
+                "."
               ]
               ++ cfg.remote.dn42
             )
