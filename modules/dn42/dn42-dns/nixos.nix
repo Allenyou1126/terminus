@@ -36,7 +36,7 @@ in
               "dn42-reverse"
               ''
                 {
-                  expr name() matches '^(2[0-3]\.172\.in-addr\.arpa\.|d\.f\.ip6\.arpa\.)$'
+                  expr name() matches '^(2[0-3]\\.172\\.in-addr\\.arpa\\.|d\\.f\\.ip6\\.arpa\\.)$'
                 }
               ''
             ])
