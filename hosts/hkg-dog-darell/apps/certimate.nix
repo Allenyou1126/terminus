@@ -5,6 +5,12 @@
     enable = true;
     port = 8090;
     environment.CERTIMATE_WORKFLOW_MULTIPROC = "0";
+    readWritePaths = [
+      "/var/ssl"
+    ];
+    extraGroups = [
+      "nginx"
+    ];
     extraPackages = [ pkgs.sudo ];
   };
 
