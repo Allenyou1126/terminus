@@ -3,7 +3,6 @@
 {
   terminus.certimate = {
     enable = true;
-    stateDirectory = "/var/certimate";
     port = 8090;
     environment.CERTIMATE_WORKFLOW_MULTIPROC = "0";
     extraPackages = [ pkgs.sudo ];
