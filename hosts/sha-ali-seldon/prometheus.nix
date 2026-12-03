@@ -109,12 +109,12 @@ in
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://wakapi.allenyou.wang" {
+          (p.mkProbe "https://wakapi.allenyou.wang/api/health" {
             description = "Wakapi";
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://rss.allenyou.wang" {
+          (p.mkProbe "https://rss.allenyou.wang/healthcheck" {
             description = "Miniflux RSS";
             instance = "hkg-dog-darell";
             location = "hkg";
@@ -124,7 +124,7 @@ in
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://auth.allenyou.top" {
+          (p.mkProbe "https://auth.allenyou.top/debug/healthz" {
             description = "ZITADEL Auth";
             instance = "sha-ali-seldon";
             location = "sha";
@@ -140,32 +140,32 @@ in
             instance = "sha-ali-seldon";
             location = "sha";
           })
-          (p.mkProbe "https://umami.allenyou.wang" {
+          (p.mkProbe "https://umami.allenyou.wang/api/heartbeat" {
             description = "Umami 统计";
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://ai.allenyou.wang" {
+          (p.mkProbe "https://ai.allenyou.wang/health" {
             description = "Open WebUI";
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://gotify.allenyou.wang" {
+          (p.mkProbe "https://gotify.allenyou.wang/health" {
             description = "Gotify";
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://vw.allenyou.wang" {
+          (p.mkProbe "https://vw.allenyou.wang/alive" {
             description = "Vaultwarden";
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://todo.allenyou.wang" {
+          (p.mkProbe "https://todo.allenyou.wang/api/v1/health" {
             description = "Donetick TODO";
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://waline.allenyou.wang" {
+          (p.mkProbe "https://waline.allenyou.wang/api/comment?type=count" {
             public = "true";
             description = "Waline 评论系统";
             instance = "hkg-dog-darell";
