@@ -10,6 +10,7 @@
     ./prometheus.nix
     ./grafana.nix
     ./deepseek-harness.nix
+    ./nokoribi-bot.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

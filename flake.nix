@@ -24,9 +24,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # hkg-dog-darell 的应用依赖。两个 input 在源仓库中不 follow nixpkgs，
-    # 这里保持同样的行为，并用源 flake.lock 中的精确 rev 固定版本。
+    # 应用仓库依赖。这些 flake 在源仓库中不 follow nixpkgs，这里保持同样的
+    # 行为，并用具体 rev 固定版本。nokoribi-bot 由 home-ebeling 使用，其余
+    # 两个由 hkg-dog-darell 使用。
     nokoribi-agent.url = "github:Allenyou1126/nokoribi-agent/fe1440884f350aea6ea527cdd0277fd98051d3fa";
+    nokoribi-bot.url = "github:Allenyou1126/nokoribi-bot/f22cb525f1d7a16a88b27c76b5c606c46598c659";
     recado.url = "github:Allenyou1126/recado/c9432eafb7819f810c05688ff7c9813d41d0a74b";
   };
 

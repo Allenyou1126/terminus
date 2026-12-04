@@ -111,6 +111,12 @@ in
   ]
   ++ keys.adminKeys;
 
+  # Nokoribi Bot
+  "services/nokoribi-bot.age".publicKeys = [
+    keys.hostKeys.home-ebeling
+  ]
+  ++ keys.adminKeys;
+
   # Nokoribi Agent
   "services/nokoribi.age".publicKeys = [
     keys.hostKeys.hkg-dog-darell
