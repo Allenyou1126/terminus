@@ -149,11 +149,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795325060,
-        "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
+        "lastModified": 1796054176,
+        "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
+        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
         "type": "github"
       },
       "original": {
@@ -208,11 +208,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795258312,
-        "narHash": "sha256-IEuDsf80ubivfpidbRsIm30HVo7PZIdZt1stRsbaY4Y=",
+        "lastModified": 1796214477,
+        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "94c3211b0ee8ba969a3f12eb4aff8ba0f72971dd",
+        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
         "type": "github"
       },
       "original": {
@@ -284,8 +284,8 @@
       },
       "original": {
         "owner": "Allenyou1126",
+        "ref": "main",
         "repo": "nokoribi-agent",
-        "rev": "fe1440884f350aea6ea527cdd0277fd98051d3fa",
         "type": "github"
       }
     },
@@ -294,17 +294,17 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796363676,
-        "narHash": "sha256-H2RPiIci4kzdSzwaLSdr7ZkTsZe64qYlXdbaYUnHP+Y=",
+        "lastModified": 1796374885,
+        "narHash": "sha256-NSB+hHB1y8xBTRnHKV0AYprYDuNnMGRS0EfOryTiN04=",
         "owner": "Allenyou1126",
         "repo": "nokoribi-bot",
-        "rev": "f22cb525f1d7a16a88b27c76b5c606c46598c659",
+        "rev": "4c48effe087144868f025ee09257d444eafeb482",
         "type": "github"
       },
       "original": {
         "owner": "Allenyou1126",
+        "ref": "main",
         "repo": "nokoribi-bot",
-        "rev": "f22cb525f1d7a16a88b27c76b5c606c46598c659",
         "type": "github"
       }
     },
@@ -322,8 +322,8 @@
       },
       "original": {
         "owner": "Allenyou1126",
+        "ref": "master",
         "repo": "recado",
-        "rev": "c9432eafb7819f810c05688ff7c9813d41d0a74b",
         "type": "github"
       }
     },

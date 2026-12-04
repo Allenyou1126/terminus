@@ -19,12 +19,13 @@
 #   3. 对照上游 pyproject.toml 检查 `package.nix` 里的 PyPI wheel 依赖是否需同步。
 {
   fetchFromGitHub,
+  fetchurl,
   python3Packages,
   rustPlatform,
 }:
 
 let
-  version = "0.5.0";
+  version = "0.5.7";
 
   # 本仓库 pin 的 nixpkgs 里 Python 3.13.14 重构了 `urllib.robotparser`，导致
   # scrapy / courlan 两个包的上游测试失败（Hydra 上同样失败，所以它们不在
@@ -40,6 +41,26 @@ let
       courlan = prev.courlan.overridePythonAttrs (_: {
         doCheck = false;
       });
+
+      # tree-sitter-language-pack：nixpkgs 的 1.4.1 还是旧 API，没有
+      # PackConfig / configure / prefetch，而 0.5.7 的代码解析器在 import 时
+      # 就要用它们（grep-ast 也依赖同一个包，因此覆盖整个 Python 包集，避免
+      # 闭包里出现两份实现）。版本跟随上游 pyproject 的 ==1.13.3。
+      #
+      # 注意：该 wheel 的语法库在首次使用时下载到 `$XDG_CACHE_HOME`（与 PyPI
+      # 安装行为一致）；离线部署可把 OPENVIKING_TREE_SITTER_CACHE_DIR 指向
+      # 预置缓存（见上游 Dockerfile 的做法）。
+      tree-sitter-language-pack = prev.buildPythonPackage {
+        pname = "tree-sitter-language-pack";
+        version = "1.13.3";
+        format = "wheel";
+        src = fetchurl {
+          url = "https://files.pythonhosted.org/packages/6e/f8/bfb863ffd53eb888308ffebeb9f73ed24bda0eac10393b9ec1b6774abe06/tree_sitter_language_pack-1.13.3-cp310-abi3-manylinux_2_34_x86_64.whl";
+          hash = "sha256-682PqUNf+Va9gu7qIfSS+yzP79m+kJ/lzeuruJLEsDQ=";
+        };
+        dependencies = [ prev.tree-sitter ];
+        doCheck = false;
+      };
     }
   );
 
@@ -47,14 +68,14 @@ let
     owner = "volcengine";
     repo = "OpenViking";
     rev = "v${version}";
-    hash = "sha256-3RXSuRPWla8+phhXZjmQ3r8C/I0TzhKLawB4ZvXF7KI=";
+    hash = "sha256-Wft82RGhgTLQ8UWd+3USgG9pML11cJucLsyWPkf250o=";
   };
 
   # 整个 workspace（crates/ov_cli、crates/ragfs、crates/ragfs-python）共用一份
   # Cargo vendor：三者都从根目录 Cargo.lock 解析依赖，因此只需要一个 hash。
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit src;
-    hash = "sha256-hVugRWUTV+JSgahiSLAaNfyUXSYPGritnPOiV+vccDo=";
+    hash = "sha256-GMkV236uAYVZNDP8kQC1BTkO04bTK/Y3yBFInS/DnEE=";
   };
 in
 {

@@ -189,14 +189,15 @@ let
   };
 
   # openviking-sdk：上游在 0.4.5 拆分出来的独立 Python HTTP 客户端，
-  # 现在是主包的运行时依赖（PyPI 纯 Python wheel）。
+  # 现在是主包的运行时依赖（PyPI 纯 Python wheel）。0.5.7 要求 >=0.1.17，
+  # 这里跟随上游 uv.lock 固定 0.1.17。
   openviking-sdk = python3Packages.buildPythonPackage {
     pname = "openviking-sdk";
-    version = "0.1.12";
+    version = "0.1.17";
     format = "wheel";
     src = fetchurl {
-      url = "https://files.pythonhosted.org/packages/37/76/2acad2f8a9d3e9db0d0e970a5082c793bd8efe322c42e64e8d03c79884f5/openviking_sdk-0.1.12-py3-none-any.whl";
-      hash = "sha256-apRlrtT7Q7GNYsX0YXvNCyAJIzVfOaX9qm5SUQ2DPFQ=";
+      url = "https://files.pythonhosted.org/packages/42/7a/95698db99666c833fcd9fec0050f7d26f3202080003373a73a1e35bc439e/openviking_sdk-0.1.17-py3-none-any.whl";
+      hash = "sha256-m9K035F9jYB4drEKzuPMadTOfSkrs7CsRDeabtlZ0gU=";
     };
     dependencies = [ python3Packages.httpx ];
     doCheck = false;
@@ -272,10 +273,19 @@ python3Packages.buildPythonApplication {
       httpx
       requests
       urllib3
+      charset-normalizer
       loguru
       cryptography
       argon2-cffi
       pathspec
+
+      # 存储：0.5.7 起默认 TaskStore 依赖 SQLite（aiosqlite + SQLAlchemy）。
+      aiosqlite
+      sqlalchemy
+
+      # 结构化数据 / 模板渲染
+      jsonschema
+      markdown-it-py
 
       # LLM / AI
       openai
@@ -287,16 +297,17 @@ python3Packages.buildPythonApplication {
       uvicorn
       python-multipart
 
-      # gateway extra（0.5.0 的 [gateway] 依赖，打包后 openviking-gateway 可用）
+      # gateway（0.5.7 起这些包进入核心依赖，打包后 openviking-gateway 可用）
       aiohttp
       async-timeout
       orjson
       packaging
 
-      # 认证 extra：[auth] 里的 python-jose（OIDC 插件 import 它）。LDAP 组件
-      # 需要 python-ldap → openldap，依赖链太重且属于可选功能，未打包；需要
-      # LDAP 时自行 override 补上 `python-ldap`。
-      python-jose
+      # 认证 extra：[auth] 里的 PyJWT（OIDC 插件 import `jwt`）；cryptography
+      # 已在核心依赖里，覆盖 `PyJWT[crypto]`。LDAP 组件需要 python-ldap →
+      # openldap，依赖链太重且属于可选功能，未打包；需要 LDAP 时自行 override
+      # 补上 `python-ldap`。
+      pyjwt
 
       # 文档解析
       pdfplumber
@@ -309,6 +320,7 @@ python3Packages.buildPythonApplication {
       ebooklib
       readabilipy
       markdownify
+      cairosvg
 
       # Feed / XML（vikingbot hooks，0.4.6 起）
       feedparser
@@ -328,6 +340,7 @@ python3Packages.buildPythonApplication {
       grep-ast
 
       # 可观测性
+      prometheus-client
       opentelemetry-api
       opentelemetry-sdk
       opentelemetry-exporter-otlp-proto-grpc
@@ -376,6 +389,9 @@ python3Packages.buildPythonApplication {
   pythonImportsCheck = [
     "openviking"
     "ragfs_python"
+    # 代码解析器在 import 时就用 tree-sitter-language-pack 的新 API
+    # （PackConfig / configure），单独列出来防止 nixpkgs 里的旧版悄悄回退。
+    "openviking.parse.parsers.code.ast.process_engine"
   ];
 
   # 确认原生产物确实进了包。
@@ -386,7 +402,7 @@ python3Packages.buildPythonApplication {
 
     # vikingbot 需要上游的 [bot] extra（prompt-toolkit、rich、langfuse、各种 IM SDK、
     # sandbox 运行时等 30+ 个依赖，其中不少不在 nixpkgs），这里不打包 —— 不删掉这个
-    # 入口点的话，用户拿到的是一个 import 就失败的命令。`openviking-server --with-bot`
+    # 入口点的话，用户拿到的是一个 import 就失败的命令。`openviking-server --bot`
     # 同样不可用，模块也不暴露它。
     rm -f $out/bin/vikingbot $out/bin/.vikingbot-wrapped
   '';
