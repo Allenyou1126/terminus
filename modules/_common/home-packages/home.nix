@@ -35,5 +35,7 @@
 
     s3cmd
     aliyun-cli
+
+    nodejs_24
   ];
 }
