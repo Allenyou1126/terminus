@@ -27,5 +27,11 @@
       appId = "\${NOKORIBI_QQ_APP_ID}";
       appSecret = "\${NOKORIBI_QQ_APP_SECRET}";
     };
+
+    plugins = {
+      guess-word = {
+        maxWordsPerBank = 0;
+      };
+    };
   };
 }
