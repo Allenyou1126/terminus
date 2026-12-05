@@ -294,11 +294,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796475707,
-        "narHash": "sha256-US0GeDnO0MYlLFHaJaGKJGvogZtDObdD3ekiOZVoHBE=",
+        "lastModified": 1796478699,
+        "narHash": "sha256-k9tR0PqFaJumGqM8xcHGPyVVzQVXFioc3ydb2eO/gvY=",
         "owner": "Allenyou1126",
         "repo": "nokoribi-bot",
-        "rev": "0e2114ae2a6ca1657df613495e43b7dfa6b70f1a",
+        "rev": "1366d8558df8664a68fe074e132ffc4997a43ae6",
         "type": "github"
       },
       "original": {
