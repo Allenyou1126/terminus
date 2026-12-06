@@ -21,8 +21,6 @@
     ./apps/openwebui.nix
     ./apps/gotify.nix
     ./apps/sub-store.nix
-    ./apps/nokoribi.nix
-    ./apps/openviking.nix
     ./apps/recado.nix
     ./apps/donetick.nix
   ];
