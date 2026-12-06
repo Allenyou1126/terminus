@@ -4,7 +4,6 @@
     ./deepseek-harness
     ./nokoribi-bot.nix
     ./openviking.nix
-    ./yogurt.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

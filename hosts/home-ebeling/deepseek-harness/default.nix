@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./im.nix
+    ./session-auto-resume.nix
   ];
 
   terminus.deepseekHarness.server = {

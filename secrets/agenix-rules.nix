@@ -95,22 +95,6 @@ in
   ]
   ++ keys.adminKeys;
 
-  # DeepSeek Harness
-  "services/deepseek-harness/im-secrets.age".publicKeys = [
-    keys.hostKeys.home-ebeling
-  ]
-  ++ keys.adminKeys;
-
-  # Yogurt QQ Bot protocol
-  "services/yogurt/sign-token.age".publicKeys = [
-    keys.hostKeys.home-ebeling
-  ]
-  ++ keys.adminKeys;
-  "services/yogurt/access-token.age".publicKeys = [
-    keys.hostKeys.home-ebeling
-  ]
-  ++ keys.adminKeys;
-
   # Nokoribi Bot
   "services/nokoribi-bot.age".publicKeys = [
     keys.hostKeys.home-ebeling
