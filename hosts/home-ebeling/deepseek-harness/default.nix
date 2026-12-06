@@ -4,6 +4,7 @@
   imports = [
     ./session-auto-resume.nix
     ./preset-nokoribi.nix
+    ./im.nix
   ];
 
   terminus.deepseekHarness.server = {
