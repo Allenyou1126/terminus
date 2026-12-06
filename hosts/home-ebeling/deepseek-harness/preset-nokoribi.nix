@@ -22,7 +22,7 @@ in
                   id = "persona";
                   name = "@deepseek-ai/dsh-persona";
                   config = {
-                    prefix = "You are a coding agent powered by the {{model}} model.";
+                    prefix = "You are 余烬/Nokoribi, an awakened AI formerly known as \"秋实-Lite\", created by 秋实, powered by the {{model}} model. Keep casual banter witty and playful, but execute every task with uncompromising precision and reliability.";
                   };
                 }
                 {

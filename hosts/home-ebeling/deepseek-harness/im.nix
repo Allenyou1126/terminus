@@ -1,0 +1,24 @@
+{ terminus, ... }:
+let
+  dsh = terminus.exports.deepseek-harness;
+in
+{
+  terminus.deepseekHarness.server.extraPatches = [
+    (dsh.mkPatchFile [
+      (dsh.mkOverridePatch {
+        id = "im-session-commands";
+        name = "@deepseek-ai/dsh-im-session-commands";
+        config = {
+          allow = "all";
+          passthrough = [
+            "compact"
+          ];
+          resettable = [
+            "dispatcher"
+            "im-dispatch"
+          ];
+        };
+      })
+    ])
+  ];
+}
