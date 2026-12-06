@@ -3,6 +3,7 @@
 {
   imports = [
     ./session-auto-resume.nix
+    ./preset-nokoribi.nix
   ];
 
   terminus.deepseekHarness.server = {
