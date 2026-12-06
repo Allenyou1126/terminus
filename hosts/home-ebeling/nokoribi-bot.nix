@@ -31,6 +31,7 @@
     plugins = {
       guess-word = {
         maxWordsPerBank = 0;
+        hintIntervalMinutes = 5;
       };
     };
   };
