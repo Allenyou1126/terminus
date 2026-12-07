@@ -49,8 +49,8 @@ in
                   id = "preset-permissions";
                   name = "dsh-preset-permissions";
                   config = {
-                    permissionPreset = "danger-full-access";
-                    approvalPolicy = "never";
+                    permissionPreset = "auto";
+                    approvalPolicy = "ask";
                   };
                   disabled = false;
                 }
