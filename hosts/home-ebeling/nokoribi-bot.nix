@@ -32,6 +32,7 @@
       guess-word = {
         maxWordsPerBank = 0;
         hintIntervalMinutes = 5;
+        minTopScore = 0;
       };
     };
   };
