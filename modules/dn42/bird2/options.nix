@@ -144,6 +144,12 @@ in
 
     package = lib.mkPackageOption pkgs "bird2" { };
 
+    importLimit = lib.mkOption {
+      type = lib.types.int;
+      default = 10000;
+      description = "单个 BGP Session 导入的路由条目上限。";
+    };
+
     ownNetwork = lib.mkOption {
       type = types.ownNetwork;
       description = "本网络的 ASN、IPv4/IPv6 地址和前缀；决定 BIRD 的 router id 和本网络路由的过滤规则。";

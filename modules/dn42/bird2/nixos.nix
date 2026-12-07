@@ -187,7 +187,7 @@ let
                 if is_valid_network_v4() && source ~ [RTS_STATIC, RTS_BGP] then accept;
                 reject;
             };
-            import limit 1000 action block;
+            import limit ${toString cfg.importLimit} action block;
             extended next hop yes;
         };
         ipv6 {
@@ -203,7 +203,7 @@ let
                 if is_valid_network_v6() && source ~ [RTS_STATIC, RTS_BGP] then accept;
                 reject;
             };
-            import limit 1000 action block;
+            import limit ${toString cfg.importLimit} action block;
             extended next hop yes;
         };
     }

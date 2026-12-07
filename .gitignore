@@ -4,3 +4,5 @@ result-*
 .colmena/
 .gcroots/
 *.qcow2
+
+.artideck
