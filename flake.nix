@@ -24,10 +24,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # 应用仓库依赖。这些 flake 在源仓库中不 follow nixpkgs，这里保持同样的
-    # 行为，并用具体 rev 固定版本。nokoribi-bot 由 home-ebeling 使用，其余
-    # 两个由 hkg-dog-darell 使用。
-    nokoribi-agent.url = "github:Allenyou1126/nokoribi-agent/main";
     nokoribi-bot.url = "github:Allenyou1126/nokoribi-bot/main";
     recado.url = "github:Allenyou1126/recado/master";
   };
