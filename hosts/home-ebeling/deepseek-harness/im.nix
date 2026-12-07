@@ -27,6 +27,16 @@ in
           keyboard = true;
         };
       })
+      (dsh.mkInsertPatch {
+        patchList = [
+          (dsh.mkPatch {
+            id = "im-session-approval";
+            name = "dsh-im-session-approval";
+            onTimeout = "rejected";
+
+          })
+        ];
+      })
     ])
   ];
 }
