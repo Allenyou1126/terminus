@@ -10,6 +10,8 @@
   rustPlatform,
   pkg-config,
   callPackage,
+  zstd,
+  sqlite,
 }:
 let
   source = callPackage ../openviking/source.nix { };
@@ -30,8 +32,10 @@ rustPlatform.buildRustPackage {
 
   nativeBuildInputs = [ pkg-config ];
 
-  # reqwest 使用 rustls-tls，链接的是 rustls 而不是系统 OpenSSL，
-  # 因此不需要 buildInputs = [ openssl ]。
+  buildInputs = [
+    zstd
+    sqlite
+  ];
 
   # 测试需要正在运行的 OpenViking 服务端，打包时不跑。
   doCheck = false;

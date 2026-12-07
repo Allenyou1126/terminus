@@ -16,6 +16,7 @@
   cargo,
   pkg-config,
   openssl,
+  sqlite,
   callPackage,
 }:
 let
@@ -41,7 +42,10 @@ python3Packages.buildPythonPackage {
     pkg-config
   ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    openssl
+    sqlite
+  ];
 
   # 用系统 OpenSSL，避免 vendored 构建（上游 fred/rustls 相关修复的等价设置）。
   env.OPENSSL_NO_VENDOR = 1;
