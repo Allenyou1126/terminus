@@ -201,21 +201,21 @@ in
           ]
         ];
       }
-      {
-        zone = "172.21.89.224/27";
-        plugins = [
-          "log"
-          [
-            "file"
-            "/etc/coredns/zones/ALLENYOU-DN42-V4.zone"
-          ]
-          [
-            "bind"
-            "172.21.89.225"
-            "fdbf:b830:8a32::1"
-          ]
-        ];
-      }
+      # {
+      #   zone = "172.21.89.224/27";
+      #   plugins = [
+      #     "log"
+      #     [
+      #       "file"
+      #       "/etc/coredns/zones/ALLENYOU-DN42-V4.zone"
+      #     ]
+      #     [
+      #       "bind"
+      #       "172.21.89.225"
+      #       "fdbf:b830:8a32::1"
+      #     ]
+      #   ];
+      # }
       {
         zone = "224/27.89.21.172.in-addr.arpa";
         plugins = [
