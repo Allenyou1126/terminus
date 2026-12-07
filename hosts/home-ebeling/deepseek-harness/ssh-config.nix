@@ -1,7 +1,6 @@
 {
   terminus,
   config,
-  pkgs,
   lib,
   ...
 }:
@@ -43,7 +42,7 @@ let
 
   perHostConfigs = lib.concatStrings (lib.attrValues (lib.mapAttrs mkPerHostConfig servers));
 
-  sshConfigFile = pkgs.writeText "dsh-ssh-config" ''
+  sshConfigFile = builtins.toFile "dsh-ssh-config" ''
     ${perHostConfigs}
     Host *
       IdentityFile ${config.age.secrets.dsh-ssh-key.path}
