@@ -19,6 +19,14 @@ in
           ];
         };
       })
+      (dsh.mkOverridePatch {
+        id = "im-connector-qq";
+        name = "@deepseek-ai/dsh-im-connector-qq";
+        config = {
+          markdown = true;
+          keyboard = true;
+        };
+      })
     ])
   ];
 }
