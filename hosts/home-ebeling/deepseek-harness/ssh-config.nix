@@ -79,7 +79,7 @@ in
         name = "@deepseek-ai/dsh-environment-ssh-config";
         config = {
           file = sshConfigFile;
-          hostKeys = hostKeys;
+          ssh.hostKeys = hostKeys;
         };
       })
     ])
