@@ -149,16 +149,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796054176,
-        "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
+        "lastModified": 1796531802,
+        "narHash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
+        "rev": "5c6bfac978daf0f4a5654229381c03e61343229e",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -192,53 +192,37 @@
         ]
       },
       "locked": {
-        "lastModified": 1794351628,
-        "narHash": "sha256-tk5mLRzfx86tG5JdjdDgDOy3jNfh3CW2d/ll+7FIzLA=",
+        "lastModified": 1796594010,
+        "narHash": "sha256-+V15lOCQ1fD8GX5Q8o+tsCjACHNgODwRrydpHY5HMII=",
         "owner": "nix-community",
         "repo": "NixOS-WSL",
-        "rev": "a7a02274815637f2f31e91f93940e9ab31d9699b",
+        "rev": "bd3c54998610e86ff6531b879fb8d70b6cfda271",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "NixOS-WSL",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796214477,
-        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
     },
     "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1792773339,
-        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
@@ -254,7 +238,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1790046670,
         "narHash": "sha256-MYiI+CzL0tuWgRPjGsKCDHqYs2T3OzMlMQWOYWG0qso=",
@@ -270,35 +254,16 @@
         "type": "github"
       }
     },
-    "nokoribi-agent": {
+    "nokoribi-bot": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1793542676,
-        "narHash": "sha256-WzFMI4z6VpWT6d1zD0SvpYTMScj78QNKdD4juFU8tYo=",
-        "owner": "Allenyou1126",
-        "repo": "nokoribi-agent",
-        "rev": "fe1440884f350aea6ea527cdd0277fd98051d3fa",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Allenyou1126",
-        "ref": "main",
-        "repo": "nokoribi-agent",
-        "type": "github"
-      }
-    },
-    "nokoribi-bot": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_3"
-      },
-      "locked": {
-        "lastModified": 1796549200,
-        "narHash": "sha256-31KyY+lQpqUD8vk/+KpwYcBMnnLp5FUob3YMViU4K/Y=",
+        "lastModified": 1796567561,
+        "narHash": "sha256-T2f3PM8UarNb5Vyhss5I3xnSBYAH5bJRhfXUbC3i0Wg=",
         "owner": "Allenyou1126",
         "repo": "nokoribi-bot",
-        "rev": "3b6a94430a5e3523a8453e1c9015f39ce18497d0",
+        "rev": "7e7ca6f13e0dc7fc73a0fef8d6331e17beeaece2",
         "type": "github"
       },
       "original": {
@@ -310,7 +275,7 @@
     },
     "recado": {
       "inputs": {
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1792315461,
@@ -334,7 +299,6 @@
         "home-manager": "home-manager_2",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "nokoribi-agent": "nokoribi-agent",
         "nokoribi-bot": "nokoribi-bot",
         "recado": "recado"
       }
