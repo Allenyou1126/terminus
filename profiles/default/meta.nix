@@ -6,6 +6,7 @@
     "_common.home-bash"
     "_common.home-git"
     "_common.home-packages"
+    "_common.journald"
     "_common.locale-timezone"
     "_common.motd"
     "_common.nix-experimental"

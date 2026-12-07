@@ -136,6 +136,7 @@ Profile / Host 的 `requires` 是“选择模块”；模块的 `requires` 是�
     "_common.home-bash"
     "_common.home-git"
     "_common.home-packages"
+    "_common.journald"
     "_common.locale-timezone"
     "_common.motd"
     "_common.nix-experimental"
