@@ -291,6 +291,9 @@ python3Packages.buildPythonApplication {
       openai
       litellm
       mcp
+      # mcp 1.x 的 SSE 客户端依赖；source.nix 把 mcp 固定在 1.x，
+      # 而 nixpkgs 26.11 的 mcp 2.x 已不再带上这个包。
+      httpx-sse
 
       # 服务端
       fastapi
@@ -392,6 +395,9 @@ python3Packages.buildPythonApplication {
     # 代码解析器在 import 时就用 tree-sitter-language-pack 的新 API
     # （PackConfig / configure），单独列出来防止 nixpkgs 里的旧版悄悄回退。
     "openviking.parse.parsers.code.ast.process_engine"
+    # 服务端 MCP 端点由 create_app 懒加载 `mcp.server.fastmcp`；不单独 import
+    # 就发现不了 mcp 2.x 把该模块改成抛 ModuleNotFoundError（26.11 踩过）。
+    "openviking.server.mcp_endpoint"
   ];
 
   # 确认原生产物确实进了包。

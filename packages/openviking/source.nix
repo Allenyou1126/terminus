@@ -61,6 +61,37 @@ let
         dependencies = [ prev.tree-sitter ];
         doCheck = false;
       };
+
+      # mcp：nixpkgs 26.11 已升到 2.x，`mcp.server.fastmcp` 变成直接抛
+      # ModuleNotFoundError 的占位模块；而 OpenViking 0.5.7 的 pyproject 要求
+      # `mcp>=1.27,<2`，`openviking.server.mcp_endpoint` 用的正是旧 API。
+      # 这里按上游约束 pin 到 1.30.0（纯 Python wheel），mcp 1.x 需要
+      # httpx-sse（2.x 已移除该依赖），一并列出。
+      mcp = prev.buildPythonPackage {
+        pname = "mcp";
+        version = "1.30.0";
+        format = "wheel";
+        src = fetchurl {
+          url = "https://files.pythonhosted.org/packages/f5/f4/e58bc33317c92a0203664daaf00bf6f41166cc0149e5d6870a03f7cd004a/mcp-1.30.0-py3-none-any.whl";
+          hash = "sha256-Zm7bUAlQPhBHydYDRqdW+UsmHwXMJiXyPUHHKP/EhNA=";
+        };
+        dependencies = with prev; [
+          anyio
+          httpx
+          httpx-sse
+          jsonschema
+          pydantic
+          pydantic-settings
+          pyjwt
+          python-multipart
+          sse-starlette
+          starlette
+          typing-extensions
+          typing-inspection
+          uvicorn
+        ];
+        doCheck = false;
+      };
     }
   );
 
