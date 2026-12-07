@@ -26,6 +26,13 @@ let
     };
   };
 
+  hostKeys = [
+    "SHA256:w8It70JRNRaaiRlylV1tLqCIq8PfqG/JlYIjUpOQoSI"
+    "SHA256:7ZVS8bd+/DuIknVq+hbOgAFrEJF/p8PMbHi7FThCcRM"
+    "SHA256:9S6TQUTPJ2uR1eCmMLZBfUWdcpTnHA42Jv0qVbmWqCs"
+    "SHA256:ZfE9sfzYy1TZe19U+eDK9B6LcrLfGpsd5L4Ftu4gDGc"
+  ];
+
   mkPerHostConfig =
     name:
     {
@@ -72,6 +79,7 @@ in
         name = "@deepseek-ai/dsh-environment-ssh-config";
         config = {
           file = sshConfigFile;
+          hostKeys = hostKeys;
         };
       })
     ])
