@@ -94,6 +94,11 @@ in
   ]
   ++ keys.adminKeys;
 
+  "services/deepseek-harness/ssh-key.age".publicKeys = [
+    keys.hostKeys.home-ebeling
+  ]
+  ++ keys.adminKeys;
+
   # Nokoribi Bot
   "services/nokoribi-bot.age".publicKeys = [
     keys.hostKeys.home-ebeling

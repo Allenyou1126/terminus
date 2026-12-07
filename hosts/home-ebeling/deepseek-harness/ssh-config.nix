@@ -1,0 +1,74 @@
+{
+  terminus,
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+let
+  dsh = terminus.exports.deepseek-harness;
+
+  servers = {
+    hkg-dog-darell = {
+      port = 2333;
+      user = "allenyou";
+    };
+    sha-ali-seldon = {
+      port = 2333;
+      user = "allenyou";
+    };
+    sha-ali-gaal = {
+      port = 2333;
+      user = "allenyou";
+    };
+    lax-rn-riose = {
+      port = 2333;
+      user = "allenyou";
+    };
+  };
+
+  mkPerHostConfig =
+    name:
+    {
+      hostName ? "${name}.server.allenyou.wang",
+      user,
+      port,
+    }:
+    ''
+      Host ${name}
+        HostName ${hostName}
+        User ${user}
+        Port ${toString port}
+    '';
+
+  perHostConfigs = lib.concatStrings (lib.attrValues (lib.mapAttrs mkPerHostConfig servers));
+
+  sshConfigFile = pkgs.writeText "dsh-ssh-config" ''
+    ${perHostConfigs}
+    Host *
+      IdentityFile ${config.age.secrets.dsh-ssh-key.path}
+      ServerAliveInterval 120
+      ServerAliveCountMax 30
+      IdentitiesOnly yes
+  '';
+
+in
+{
+  age.secrets.dsh-ssh-key = terminus.secrets.secret {
+    name = "services/deepseek-harness/ssh-key";
+    owner = "deepseek-harness";
+    group = "deepseek-harness";
+    mode = "600";
+  };
+  terminus.deepseekHarness.server.extraPatches = [
+    (dsh.mkPatchFile [
+      (dsh.mkOverridePatch {
+        id = "environment-ssh-config";
+        name = "@deepseek-ai/dsh-environment-ssh-config";
+        config = {
+          file = sshConfigFile;
+        };
+      })
+    ])
+  ];
+}

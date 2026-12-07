@@ -5,6 +5,7 @@
     ./session-auto-resume.nix
     ./preset-nokoribi.nix
     ./im.nix
+    ./ssh-config.nix
   ];
 
   terminus.deepseekHarness.server = {
