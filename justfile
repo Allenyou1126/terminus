@@ -8,22 +8,24 @@ switch host:
     sudo nixos-rebuild switch --flake .#{{host}}
 
 # Remote Colmena deployment.
-apply host:
-    nix run .#colmena -- apply --on {{host}}
+apply +filter:
+    nix run .#colmena -- apply --on {{filter}}
 
 # Staged remote deployment: activate but keep the old boot default.
-test host:
-    nix run .#colmena -- apply test --on {{host}}
+test +filter:
+    nix run .#colmena -- apply test --on {{filter}}
 
 # Make the new generation the boot default without activating it.
-boot host:
-    nix run .#colmena -- apply boot --on {{host}}
+boot +filter:
+    nix run .#colmena -- apply boot --on {{filter}}
 
-apply-tag tag:
-    nix run .#colmena -- apply --on @{{tag}}
+# Push the new generation to remote host without activating it.
+push +filter:
+    nix run .#colmena -- apply push --on {{filter}}
 
-build host:
-    nix run .#colmena -- build --on {{host}}
+# Build new generation for remote hosts.
+build filter:
+    nix run .#colmena -- build --on {{filter}}
 
 check:
     nix flake check path:. --no-build
