@@ -9,9 +9,9 @@
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.postgresql_17;
-      defaultText = lib.literalExpression "pkgs.postgresql_17";
-      description = "PostgreSQL 包；默认与源 seldon 配置一致，使用 17。";
+      default = pkgs.postgresql_19;
+      defaultText = lib.literalExpression "pkgs.postgresql_19";
+      description = "PostgreSQL 包；默认使用 19。";
     };
 
     port = lib.mkOption {
