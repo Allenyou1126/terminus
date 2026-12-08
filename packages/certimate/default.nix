@@ -1,50 +1,53 @@
 {
   lib,
-  fetchFromGitHub,
-  buildGoModule,
-  callPackage,
+  stdenv,
+  fetchurl,
+  unzip,
 }:
 let
-  version = "0.4.18";
+  version = "0.4.39";
 
-  src = fetchFromGitHub {
-    owner = "certimate-go";
-    repo = "certimate";
-    rev = "v${version}";
-    fetchSubmodules = false;
-    sha256 = "sha256-xaH4JYD+EuKucFUH5XhOXbp+A8xNimsXKXPXj5C9w8k=";
+  platform = stdenv.hostPlatform.system;
+
+  src = fetchurl {
+    url =
+      if platform == "x86_64-linux" then
+        "https://github.com/certimate-go/certimate/releases/download/v${version}/certimate_v${version}_linux_amd64.zip"
+      else if platform == "aarch64-linux" then
+        "https://github.com/certimate-go/certimate/releases/download/v${version}/certimate_v${version}_linux_arm64.zip"
+      else if platform == "x86_64-darwin" then
+        "https://github.com/certimate-go/certimate/releases/download/v${version}/certimate_v${version}_darwin_amd64.zip"
+      else if platform == "aarch64-darwin" then
+        "https://github.com/certimate-go/certimate/releases/download/v${version}/certimate_v${version}_darwin_arm64.zip"
+      else
+        throw "不支持的平台: ${platform}";
+    hash = "sha256-skyiLF330w9YtIRukP5CRvkOGquVQ+3Au+p+LMUWyvg=";
   };
 
-  # 前端静态资源单独构建，再由 preBuild 塞进 Go 源码树。
-  ui = callPackage ./ui.nix { inherit version src; };
 in
-buildGoModule {
+stdenv.mkDerivation {
   pname = "certimate";
   inherit version src;
 
-  vendorHash = "sha256-a8jSXpJ1z7jY72/lfk4fndBP1Q34IDzDWfZxGDiveQo=";
+  nativeBuildInputs = [ unzip ];
 
-  preBuild = ''
-    mkdir -p ./ui
-    cp -r ${ui}/dist ./ui/dist
+  unpackPhase = ''
+    unzip ${src}
   '';
-
-  env = {
-    CGO_ENABLED = 0;
-  };
-
-  ldflags = [
-    "-s"
-    "-w"
-  ];
-
-  doCheck = false;
-
+  installPhase = ''
+    mkdir -p $out
+    mv certimate $out/
+  '';
   meta = {
     description = "Open-source self-hosted SSL certificate ACME tool";
     homepage = "https://github.com/certimate-go/certimate";
     license = lib.licenses.mit;
     mainProgram = "certimate";
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "x86_64-darwin"
+      "aarch64-darwin"
+    ];
   };
 }
