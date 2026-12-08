@@ -35,8 +35,8 @@ stdenv.mkDerivation {
     unzip ${src}
   '';
   installPhase = ''
-    mkdir -p $out
-    mv certimate $out/
+    mkdir -p $out/bin
+    mv certimate $out/bin
   '';
   meta = {
     description = "Open-source self-hosted SSL certificate ACME tool";
