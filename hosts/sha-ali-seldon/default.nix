@@ -11,6 +11,7 @@
     ./grafana.nix
     ./deepseek-harness.nix
     ./nokoribi-bot.nix
+    ./homepage.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

@@ -16,23 +16,11 @@ in
           {
             addr = "0.0.0.0";
             port = 80;
-            extraParameters = [
-              "default_server"
-            ];
           }
         ];
         reuseport = true;
-        root = "/var/www/html";
-        serverName = "homepage-cdn-origin.allenyou.top";
-        locations = {
-          "/" = {
-            tryFiles = "$uri $uri/ =404";
-          };
-        };
         extraConfig = ''
-          if ($http_aliyun_cdn_source_allenyou != 'true') {
-            return 444;
-          }
+          return 444;
         '';
         default = true;
       };
