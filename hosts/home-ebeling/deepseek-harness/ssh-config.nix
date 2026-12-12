@@ -69,14 +69,14 @@ in
   terminus.deepseekHarness.server.extraPatches = [
     (dsh.mkPatchFile [
       (dsh.mkOverridePatch {
-        id = "tool-environment";
+        id = "tool-exec-host";
         config = {
           allowHostSwitch = true;
         };
       })
       (dsh.mkOverridePatch {
-        id = "environment-ssh-config";
-        name = "@deepseek-ai/dsh-environment-ssh-config";
+        id = "exec-host-ssh-config";
+        name = "@deepseek-ai/dsh-exec-host-ssh-config";
         config = {
           file = sshConfigFile;
           ssh.hostKeys = hostKeys;
