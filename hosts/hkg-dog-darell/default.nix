@@ -7,7 +7,6 @@
     ./exporters.nix
 
     ./apps/certimate.nix
-    ./apps/waline.nix
     ./apps/waline-zlight106.nix
     ./apps/webdav.nix
     ./apps/bird-lg.nix
