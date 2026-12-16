@@ -106,7 +106,11 @@ in
   ++ keys.adminKeys;
 
   # Recado 评论
-  "services/recado.age".publicKeys = [
+  "services/recado/master-key.age".publicKeys = [
+    keys.hostKeys.hkg-dog-darell
+  ]
+  ++ keys.adminKeys;
+  "services/recado/database-url.age".publicKeys = [
     keys.hostKeys.hkg-dog-darell
   ]
   ++ keys.adminKeys;
