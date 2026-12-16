@@ -68,12 +68,16 @@
 
   networking = {
     useDHCP = false;
-    interfaces.enp0s3.ipv4.addresses = [
+    interfaces.ens3.ipv4.addresses = [
       {
         address = "192.161.173.107";
         prefixLength = 26;
       }
     ];
-    defaultGateway = "192.161.173.65";
+    defaultGateway = {
+      address = "192.161.173.65";
+      source = "192.161.173.107";
+      interface = "ens3";
+    };
   };
 }
