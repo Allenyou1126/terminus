@@ -165,9 +165,9 @@ in
             instance = "hkg-dog-darell";
             location = "hkg";
           })
-          (p.mkProbe "https://waline.allenyou.wang/api/comment?type=count" {
+          (p.mkProbe "https://recado.allenyou.wang/healthz" {
             public = "true";
-            description = "Waline 评论系统";
+            description = "Recado 评论系统";
             instance = "hkg-dog-darell";
             location = "hkg";
           })
