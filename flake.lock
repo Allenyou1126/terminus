@@ -218,11 +218,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797398162,
-        "narHash": "sha256-hn4j3IfBGdB2QLrc/DRErlP1YplMirWEoUngOQLJwec=",
+        "lastModified": 1797421903,
+        "narHash": "sha256-kJaI0MSKyrVa3Z6A1NXjTI/7wxK3stUnTnrXWd11n/A=",
         "owner": "Allenyou1126",
         "repo": "recado",
-        "rev": "2bb3095d9491e0fa2e82e307f84482248220e5dc",
+        "rev": "8f29c50d9d5b320c7de6bfe9c03f3ca6560b32ed",
         "type": "github"
       },
       "original": {
