@@ -75,6 +75,8 @@ in
       extraArgs = cfg.extraCommandLineOptions;
     };
 
+    boot.kernel.sysctl."net.ipv4.ip_nonlocal_bind" = 1;
+
     environment.etc = zoneFiles;
 
     networking.firewall = {
