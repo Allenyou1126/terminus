@@ -185,6 +185,18 @@ in
 
     networking.wg-quick.interfaces = builtins.listToAttrs interfaces;
 
+    # CoreDNS 启动后不一定立即能解析端点域名，启动失败时由 systemd 重试。
+    systemd.services = lib.mkIf (config.terminus.dn42.dns.enable or false) (
+      lib.genAttrs (map (name: "wg-quick-${name}") interfaceNames) (_: {
+        wants = [ "coredns.service" ];
+        after = [ "coredns.service" ];
+        serviceConfig = {
+          Restart = "on-failure";
+          RestartSec = "5s";
+        };
+      })
+    );
+
     networking.firewall.allowedUDPPorts = listenPorts;
   };
 }
