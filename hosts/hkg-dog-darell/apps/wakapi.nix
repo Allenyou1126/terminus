@@ -80,11 +80,13 @@
         datetime_format = "2006-01-02 15:04";
 
         security = {
-          allow_signup = true;
+          allow_signup = false;
           signup_captcha = false;
           invite_codes = true;
           disable_frontpage = true;
+          disable_local_auth = true;
           expose_metrics = false;
+          oidc_allow_signup = true;
           trusted_header_auth = false;
           trusted_header_auth_key = "Remote-User";
           trusted_header_auth_allow_signup = false;
