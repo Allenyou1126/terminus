@@ -32,11 +32,25 @@ let
         [
           "${cfg.package}/bin/certimate"
           "serve"
-          "--dir=${stateDir}"
+          "--dir=${stateDir}/pb_data"
           "--http=${httpAddress}"
         ]
         ++ cfg.extraArgs
       )
+    }
+  '';
+  preStartScript = pkgs.writeShellScript "certimate-pre-start" ''
+    mkdir ${
+      lib.escapeShellArgs ([
+        "-p"
+        "${stateDir}/pb_data"
+      ])
+    }
+    mkdir ${
+      lib.escapeShellArgs ([
+        "-p"
+        "${stateDir}/plugins"
+      ])
     }
   '';
 
@@ -93,13 +107,16 @@ in
       after = [ "network.target" ];
       unitConfig.RequiresMountsFor = [ stateDir ];
 
-      environment = cfg.environment;
+      environment = cfg.environment // {
+        CERTIMATE_PLUGIN_DIR = "${stateDir}/plugins";
+      };
       path = basePath ++ cfg.extraPackages;
 
       serviceConfig = {
         User = cfg.user;
         Group = cfg.group;
         WorkingDirectory = stateDir;
+        ExecStartPre = "${preStartScript}";
         ExecStart = "${startScript}";
         Restart = "always";
         RestartSec = 5;
