@@ -150,6 +150,11 @@ in
             instance = "hkg-dog-darell";
             location = "hkg";
           })
+          (p.mkProbe "https://couchdb.allenyou.wang/_up/" {
+            description = "CouchDB";
+            instance = "hkg-dog-darell";
+            location = "hkg";
+          })
           (p.mkProbe "https://gotify.allenyou.wang/health" {
             description = "Gotify";
             instance = "hkg-dog-darell";

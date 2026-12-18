@@ -22,6 +22,7 @@
     ./apps/sub-store.nix
     ./apps/recado.nix
     ./apps/donetick.nix
+    ./apps/couchdb.nix
   ];
 
   boot.loader.grub.enable = true;

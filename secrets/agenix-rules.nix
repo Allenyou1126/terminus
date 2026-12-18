@@ -121,6 +121,12 @@ in
   ]
   ++ keys.adminKeys;
 
+  # CouchDB
+  "services/couchdb.age".publicKeys = [
+    keys.hostKeys.hkg-dog-darell
+  ]
+  ++ keys.adminKeys;
+
   # Umami
   "services/umami/app-secret.age".publicKeys = [
     keys.hostKeys.hkg-dog-darell
