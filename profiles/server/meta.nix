@@ -17,5 +17,7 @@
     "server.ssh"
     "server.wireguard-exporter"
     "server.yogurt"
+    "server.fail2ban"
+    "server.fail2ban.ssh"
   ];
 }
