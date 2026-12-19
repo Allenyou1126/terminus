@@ -39,6 +39,7 @@ let
       hostName ? "${name}.server.allenyou.wang",
       user,
       port,
+      ...
     }:
     ''
       Host ${name}
@@ -79,7 +80,10 @@ in
         name = "@deepseek-ai/dsh-exec-host-ssh-config";
         config = {
           file = sshConfigFile;
-          ssh.hostKeys = hostKeys;
+          ssh = {
+            hostKeys = hostKeys;
+            node = "node";
+          };
         };
       })
     ])
