@@ -1,7 +1,7 @@
 # Terminus agent notes
 
-- Nixpkgs is pinned to `nixos-26.05`; Home Manager to `release-26.05`.
-- `nixos-wsl` is pinned to `release-26.05`; WSL hosts import
+- Nixpkgs is pinned to `nixos-26.11`; Home Manager to `release-26.11`.
+- `nixos-wsl` is pinned to `release-26.11`; WSL hosts import
   `inputs.nixos-wsl.nixosModules.wsl` (see `hosts/lap-fallom`).
 - `lib/` is the framework. `lib/secret.nix` is a secrets helper, **not** the
   agenix rules file; the rules live in `secrets/agenix-rules.nix`.
@@ -73,13 +73,13 @@
   `requires`. Their options are not global; hosts that set them must select the
   profile or require the module directly.
 - Verification:
-  - `nix flake check path:. --no-build`
-  - `nix build .#checks.x86_64-linux.terminus-colmena-consistency`
-  - `nix build .#checks.x86_64-linux.terminus-deploy-sudo-deny`
-  - `nix build .#nixosConfigurations.sha-ali-gaal.config.system.build.toplevel`
-  - `nix build .#homeConfigurations.allenyou.activationPackage`
-  - compare `nixosConfigurations.sha-ali-gaal...toplevel.outPath` with
-    `colmenaHive.nodes.sha-ali-gaal...toplevel.outPath`
-  - `nix run .#colmena -- eval -E '{ nodes, ... }: nodes.sha-ali-gaal.config.networking.hostName'`
-  - `nix fmt`
-- Do not commit plaintext secrets or private keys.
+    - `nix flake check path:. --no-build`
+    - `nix build .#checks.x86_64-linux.terminus-colmena-consistency`
+    - `nix build .#checks.x86_64-linux.terminus-deploy-sudo-deny`
+    - `nix build .#nixosConfigurations.<Host Name>.config.system.build.toplevel`
+    - `nix build .#homeConfigurations.allenyou.activationPackage`
+    - compare `nixosConfigurations.<Host Name>...toplevel.outPath` with
+      `colmenaHive.nodes.<Host Name>...toplevel.outPath`
+    - `nix run .#colmena -- eval -E '{ nodes, ... }: nodes.<Host Name>.config.networking.hostName'`
+    - `nix fmt`
+- **DO NOT** commit plaintext secrets or private keys.
