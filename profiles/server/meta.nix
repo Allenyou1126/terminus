@@ -17,6 +17,7 @@
     "server.ssh"
     "server.wireguard-exporter"
     "server.yogurt"
+    "server.zitadel-login"
     "server.fail2ban"
     "server.fail2ban.ssh"
   ];

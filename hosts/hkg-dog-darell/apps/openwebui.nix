@@ -29,7 +29,7 @@
 
       ENABLE_OAUTH_ROLE_MANAGEMENT = "True";
       OAUTH_SCOPES = "openid email profiles";
-      OAUTH_ROLES_CLAIM = "flatRolesClaim";
+      OAUTH_ROLES_CLAIM = "groups";
       OAUTH_ALLOWED_ROLES = "openwebui.user";
       OAUTH_ADMIN_ROLES = "openwebui.admin";
 

@@ -59,6 +59,10 @@ in
     keys.hostKeys.sha-ali-seldon
   ]
   ++ keys.adminKeys;
+  "services/zitadel/login-env.age".publicKeys = [
+    keys.hostKeys.sha-ali-seldon
+  ]
+  ++ keys.adminKeys;
 
   # Grafana 监控
   "services/grafana/db-password.age".publicKeys = [
