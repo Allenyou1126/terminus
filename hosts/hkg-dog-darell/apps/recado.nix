@@ -31,6 +31,10 @@
       createValue = "recado.OWNER";
       allowAdditionalAudiences = true;
     };
+
+    trustedProxies = [
+      "127.0.0.1/32"
+    ];
   };
   services.nginx.virtualHosts.recado = {
     forceSSL = true;
