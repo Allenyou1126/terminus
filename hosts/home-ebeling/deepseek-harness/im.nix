@@ -33,7 +33,6 @@ in
             id = "im-session-approval";
             name = "dsh-im-session-approval";
             onTimeout = "rejected";
-
           })
         ];
       })

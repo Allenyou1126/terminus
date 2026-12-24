@@ -70,10 +70,9 @@ in
   terminus.deepseekHarness.server.extraPatches = [
     (dsh.mkPatchFile [
       (dsh.mkOverridePatch {
-        id = "tool-exec-host";
-        config = {
-          allowHostSwitch = true;
-        };
+        id = "exec-host-policy";
+        name = "@deepseek-ai/dsh-exec-host-policy";
+        config = { };
       })
       (dsh.mkOverridePatch {
         id = "exec-host-ssh-config";
