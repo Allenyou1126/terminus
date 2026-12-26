@@ -20,6 +20,15 @@ in
         };
       })
       (dsh.mkOverridePatch {
+        id = "im";
+        name = "@deepseek-ai/dsh-im";
+        config = {
+          media.source = {
+            internal = true;
+          };
+        };
+      })
+      (dsh.mkOverridePatch {
         id = "im-connector-qq";
         name = "@deepseek-ai/dsh-im-connector-qq";
         config = {
