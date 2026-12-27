@@ -218,6 +218,13 @@ in
                   name = "@deepseek-ai/dsh-plugin-market/tools";
                   disabled = true;
                 }
+                {
+                  id = "exec-host-permissions";
+                  name = "dsh-exec-host-permissions";
+                  config = {
+                    defaultHosts = [ "*" ];
+                  };
+                }
               ];
             };
           })
