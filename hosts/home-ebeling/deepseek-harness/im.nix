@@ -36,14 +36,12 @@ in
           keyboard = true;
         };
       })
-      (dsh.mkInsertPatch {
-        patchList = [
-          (dsh.mkPatch {
-            id = "im-session-approval";
-            name = "dsh-im-session-approval";
-            onTimeout = "rejected";
-          })
-        ];
+      (dsh.mkOverridePatch {
+        id = "im-session-approval";
+        name = "dsh-im-session-approval";
+        config = {
+          onTimeout = "rejected";
+        };
       })
     ])
   ];

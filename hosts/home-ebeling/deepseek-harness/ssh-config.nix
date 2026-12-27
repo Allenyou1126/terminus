@@ -72,7 +72,10 @@ in
       (dsh.mkOverridePatch {
         id = "exec-host-policy";
         name = "@deepseek-ai/dsh-exec-host-policy";
-        config = { };
+        config = {
+          style = "parameter";
+          parameter = "host";
+        };
       })
       (dsh.mkOverridePatch {
         id = "exec-host-ssh-config";
