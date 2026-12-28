@@ -20,7 +20,7 @@
         model = "BAAI/bge-m3";
         input = "text";
         dimension = 1024;
-        api_key = "\${OPENVIKING_EMBEDDING_API_KEY}"; # 由 environmentFile 展开
+        api_key = "\${OPENVIKING_EMBEDDING_API_KEY}";
       };
       vlm = {
         provider = "openai";
