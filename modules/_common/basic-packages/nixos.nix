@@ -4,6 +4,7 @@
     vim
     wget
     git
+    bubblewrap
   ];
 
   environment.variables.EDITOR = "vim";
