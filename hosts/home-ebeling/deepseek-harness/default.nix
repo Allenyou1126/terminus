@@ -6,6 +6,7 @@
     ./preset-nokoribi.nix
     ./im.nix
     ./ssh-config.nix
+    ./sandbox.nix
   ];
 
   terminus.deepseekHarness.server = {
