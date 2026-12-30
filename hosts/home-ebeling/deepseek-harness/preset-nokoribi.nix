@@ -52,15 +52,6 @@ in
                   disabled = false;
                 }
                 {
-                  id = "preset-permissions";
-                  name = "dsh-preset-permissions";
-                  config = {
-                    permissionPreset = "auto";
-                    approvalPolicy = "ask";
-                  };
-                  disabled = false;
-                }
-                {
                   id = "time-context";
                   name = "@deepseek-ai/dsh-time-context";
                 }
@@ -143,43 +134,29 @@ in
                   ];
                 }
                 {
-                  id = "delegation";
-                  name = "cordis:group";
-                  group = true;
-                  isolate = {
-                    workflowEngine = true;
+                  id = "tool-subagent-control";
+                  name = "@deepseek-ai/dsh-tool-subagent-control";
+                  config = {
+                    interrupt = false;
                   };
-                  config = [
-                    {
-                      id = "tool-subagent-control";
-                      name = "@deepseek-ai/dsh-tool-subagent-control";
-                      config = {
-                        interrupt = false;
-                      };
-                    }
-                    {
-                      id = "tool-subagent";
-                      name = "@deepseek-ai/dsh-tool-subagent";
-                      config = {
-                        provider = "spawn";
-                        toolName = "subagent";
-                        modelSelection = true;
-                        modelDiscovery = true;
-                      };
-                    }
-                    {
-                      id = "tool-subagent-fork";
-                      name = "@deepseek-ai/dsh-tool-subagent";
-                      config = {
-                        provider = "fork";
-                        toolName = "subagent_fork";
-                      };
-                    }
-                  ];
                 }
                 {
-                  id = "tool-ask-user";
-                  name = "@deepseek-ai/dsh-tool-ask-user";
+                  id = "tool-subagent";
+                  name = "@deepseek-ai/dsh-tool-subagent";
+                  config = {
+                    provider = "spawn";
+                    toolName = "subagent";
+                    modelSelection = true;
+                    modelDiscovery = true;
+                  };
+                }
+                {
+                  id = "tool-subagent-fork";
+                  name = "@deepseek-ai/dsh-tool-subagent";
+                  config = {
+                    provider = "fork";
+                    toolName = "subagent_fork";
+                  };
                 }
                 {
                   id = "tool-todo";
@@ -195,6 +172,10 @@ in
                     fetch = true;
                     searchTimeoutMs = 60000;
                   };
+                }
+                {
+                  id = "tool-registry-ptc";
+                  name = "@deepseek-ai/dsh-tool-registry-ptc";
                 }
                 {
                   id = "tool-cordis";
